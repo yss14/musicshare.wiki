@@ -3,7 +3,15 @@
 ## First Release
 
 **Backend**
-* Some Item
+* Queries
+  * Artists of a share
+  * Genres of a share
+  * Songtypes of a share
+  * Playlists
+* Mutations
+  * Song
+  * Artist
+  * Playlists
 
 **Frontend**
 * Some Item
