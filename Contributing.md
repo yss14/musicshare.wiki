@@ -72,3 +72,12 @@ Feel free to pick items from the current [project board](https://github.com/yss1
 | `AZURE_STORAGE_CONNECTION_STRING`                | `string`  | `true`   |                               | Required if storage provider is `azureblob`                                             |
 | `AZURE_STORAGE_CONTAINER`                        | `string`  | `false`  | `musicshare`                  |                                                                                         |
 | `FILE_STORAGE_ACCESS_TOKEN_EXPIRY`               | `integer` | `false`  | `30`                          | Validity of file access link in minutes for the music player                            |
+
+## Frontend Development
+
+### Environment Variables
+
+| Name                               | Type      | Required | Default | Description                                                                       |
+| ---------------------------------- | --------- | -------- | ------- | --------------------------------------------------------------------------------- |
+| `REACT_APP_MUSICSHARE_BACKEND_URL` | `string`  | `true`   |         | Url pointing to end MusicShare endpoint, e.g. `https://api-demo.musicshare.rocks` |
+| `REACT_APP_PUBLIC_REGISTRATION`    | `boolean` | `false`  | `false` | Enabling public registration (backend must also have this feature enabled!)       |
