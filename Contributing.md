@@ -19,6 +19,47 @@ Feel free to pick items from the current [project board](https://github.com/yss1
 
 **Frontend**: The frontend part of MusicShare is backed by Single-Page React Application.
 
+## Local Setup
+
+### Run The Project
+
+**Windows:** Be sure to have `node-gyp` and the latest Node.JS version installed. For `node-gyp`, see instructions [here](https://github.com/nodejs/node-gyp#installation).
+
+1. Clone this repo
+2. Run `npm install` or `yarn install` to install and bootstrap dependencies
+3. Create local configurations for `frontend` and `backend` by copying the sample `.env` files (`cp projects/backend/config/development_sample.env projects/backend/development.env && cp projects/frontend/config/sample.env projects/frontend/.env`)
+4. Create and start MusicShares dependencies PostgreSQL database with docker (`docker-compose up`)
+
+    a) **If your system already runs a PostgreSQL database:**
+
+    In this case, you only need to spin up the Minio (S3 compatible file storage) service. Just run `docker-compose up -d minio`.
+
+    b) **If your system does no already run a PostgreSQL database:**
+
+    Run `docker-compose up -d` to spin up a PostgreSQL database and the Minio (S3 compatible file storage) service.
+
+5. Open two terminal tabs and start backend and frontend via `npm run start:backend` and `npm run start:frontend`, respectively.
+6. Once both parts are up and running, you can log in via the default user `test@musicshare.rocks` with the super-safe password `test1234`.
+
+If you want to run parts of the project seperatly, have a look at the provided scripts of the root [package.json](package.json).
+
+#### Troubleshooting
+
+-   `SQLError: error: database "<user>" does not exist SQL: SELECT FROM pg_database WHERE datname = 'musicshare' Values:`
+    -   connect to the PostgreSQL database first via a thrid party client or `psql` and create a database named `<user>`
+    -   for more information on this problem you can also visit [this StackOverflow thread](https://stackoverflow.com/questions/17633422/psql-fatal-database-user-does-not-exist)
+
+### Testing
+
+To execute the test cases, you need to create a separate `test.env` for the `backend`
+project (`cp projects/backend/config/development_sample.env projects/backend/test.env`),
+and adjust the database connection variables accordingly.
+
+**Important notes**
+
+-   Be sure to always run tsc in watch mode (e.g. via `dev:backend` npm script) when writing test cases since `ts-jest` is configured to skip type checking
+-   When calling `executeGraphQLQuery` function in integration tests, the default _logged-in_ user is `testData.users.user1`
+
 ## Code Standards & Naming Conventions
 
 - Choice between `type` and `interface` is up to you - choose what fits best for a particular usecase
