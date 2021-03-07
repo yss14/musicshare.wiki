@@ -30,24 +30,32 @@ Feel free to pick items from the current [project board](https://github.com/yss1
 3. Create local configurations for `frontend` and `backend` by copying the sample `.env` files (`cp projects/backend/config/development_sample.env projects/backend/development.env && cp projects/frontend/config/sample.env projects/frontend/.env`)
 4. Create and start MusicShares dependencies PostgreSQL database with docker (`docker-compose up`)
 
-    a) **If your system already runs a PostgreSQL database:**
+   a) **If your system already runs a PostgreSQL database:**
 
-    In this case, you only need to spin up the Minio (S3 compatible file storage) service. Just run `docker-compose up -d minio`.
+   In this case, you only need to spin up the Minio (S3 compatible file storage) service and azurite (an Azure Blob Storage emulator). Just run `docker-compose up -d minio azurite`
 
-    b) **If your system does no already run a PostgreSQL database:**
+   b) **If your system does no already run a PostgreSQL database:**
 
-    Run `docker-compose up -d` to spin up a PostgreSQL database and the Minio (S3 compatible file storage) service.
+   Run `docker-compose up -d` to spin up a PostgreSQL database and the Minio (S3 compatible file storage) service.
 
 5. Open two terminal tabs and start backend and frontend via `npm run start:backend` and `npm run start:frontend`, respectively.
 6. Once both parts are up and running, you can log in via the default user `test@musicshare.rocks` with the super-safe password `test1234`.
 
 If you want to run parts of the project seperatly, have a look at the provided scripts of the root [package.json](package.json).
 
+**I don't have docker installed (e.g. Apple Silicon)**
+
+No problem, our required development dependencies like `postgres`, `minio`, and `azure blob` are also available as nativ services or emulators.
+
+- for `postgres` you can easily find good tutorial guides on how to install postgres native on your os
+- for `minio` there are also plenty of installation guides on how to install it without docker as a native service
+- for `azure blob` you can simply use `azurite`, an Azure Blob Storage emulator, via the `npm run start:azurite` script
+
 #### Troubleshooting
 
--   `SQLError: error: database "<user>" does not exist SQL: SELECT FROM pg_database WHERE datname = 'musicshare' Values:`
-    -   connect to the PostgreSQL database first via a thrid party client or `psql` and create a database named `<user>`
-    -   for more information on this problem you can also visit [this StackOverflow thread](https://stackoverflow.com/questions/17633422/psql-fatal-database-user-does-not-exist)
+- `SQLError: error: database "<user>" does not exist SQL: SELECT FROM pg_database WHERE datname = 'musicshare' Values:`
+  - connect to the PostgreSQL database first via a thrid party client or `psql` and create a database named `<user>`
+  - for more information on this problem you can also visit [this StackOverflow thread](https://stackoverflow.com/questions/17633422/psql-fatal-database-user-does-not-exist)
 
 ### Testing
 
@@ -57,8 +65,8 @@ and adjust the database connection variables accordingly.
 
 **Important notes**
 
--   Be sure to always run tsc in watch mode (e.g. via `dev:backend` npm script) when writing test cases since `ts-jest` is configured to skip type checking
--   When calling `executeGraphQLQuery` function in integration tests, the default _logged-in_ user is `testData.users.user1`
+- Be sure to always run tsc in watch mode (e.g. via `dev:backend` npm script) when writing test cases since `ts-jest` is configured to skip type checking
+- When calling `executeGraphQLQuery` function in integration tests, the default _logged-in_ user is `testData.users.user1`
 
 ## Code Standards & Naming Conventions
 
@@ -113,6 +121,7 @@ and adjust the database connection variables accordingly.
 | `AZURE_STORAGE_CONNECTION_STRING`                | `string`  | `true`   |                               | Required if storage provider is `azureblob`                                             |
 | `AZURE_STORAGE_CONTAINER`                        | `string`  | `false`  | `musicshare`                  |                                                                                         |
 | `FILE_STORAGE_ACCESS_TOKEN_EXPIRY`               | `integer` | `false`  | `30`                          | Validity of file access link in minutes for the music player                            |
+| `FILE_STORAGE_BROWSER_HOST`                      | `string`  | `false`  |                               | Host url for public file storage urls (only required for containerized environments)    |
 
 ## Frontend Development
 
