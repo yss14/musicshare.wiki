@@ -121,7 +121,6 @@ and adjust the database connection variables accordingly.
 | `AZURE_STORAGE_CONNECTION_STRING`                | `string`  | `true`   |                               | Required if storage provider is `azureblob`                                             |
 | `AZURE_STORAGE_CONTAINER`                        | `string`  | `false`  | `musicshare`                  |                                                                                         |
 | `FILE_STORAGE_ACCESS_TOKEN_EXPIRY`               | `integer` | `false`  | `30`                          | Validity of file access link in minutes for the music player                            |
-| `FILE_STORAGE_BROWSER_HOST`                      | `string`  | `false`  |                               | Host url for public file storage urls (only required for containerized environments)    |
 
 ## Frontend Development
 
